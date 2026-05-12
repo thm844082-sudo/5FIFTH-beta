@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>5FIFTH</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+    body { font-family: 'Inter', sans-serif; }
+    .post-image { aspect-ratio: 1/1; object-fit: cover; }
+  </style>
+</head>
+<body class="bg-zinc-950 text-white min-h-screen">
+
+  <!-- Login Screen -->
+  <div id="login-screen" class="min-h-screen flex items-center justify-center px-4">
+    <div class="max-w-md w-full text-center">
+      <div class="flex justify-center gap-3 mb-6">
+        <div class="w-16 h-16 bg-orange-500 rounded-3xl flex items-center justify-center text-5xl font-bold">5</div>
+        <h1 class="text-7xl font-bold tracking-tighter">FIFTH</h1>
+      </div>
+      <p class="text-zinc-400 mb-10">Photos & Follows</p>
+
+      <div id="google-btn" class="mb-6"></div>
+      <div class="my-6 text-zinc-500">or</div>
+      <button onclick="demoLogin()" class="w-full bg-white text-black py-4 rounded-2xl font-semibold text-lg">
+        Continue as Demo User
+      </button>
+    </div>
+  </div>
+
+  <!-- Main App -->
+  <div id="main-app" class="hidden">
+    <nav class="bg-zinc-900 border-b border-zinc-800 fixed top-0 w-full z-50">
+      <div class="max-w-4xl mx-auto px-4 h-16 flex items-center justify-between">
+        <div onclick="goTo('feed')" class="flex items-center gap-3 cursor-pointer">
+          <div class="w-9 h-9 bg-orange-500 rounded-2xl flex items-center justify-center text-2xl font-bold">5</div>
+          <span class="font-bold text-3xl tracking-tighter">FIFTH</span>
+        </div>
+
+        <div class="flex items-center gap-8 text-2xl">
+          <i onclick="goTo('feed')" class="fa-solid fa-house cursor-pointer"></i>
+          <i onclick="goTo('add')" class="fa-solid fa-square-plus cursor-pointer"></i>
+          <img id="nav-avatar" class="w-9 h-9 rounded-full object-cover border-2 border-white cursor-pointer" onclick="goTo('profile')">
+        </div>
+      </div>
+    </nav>
+
+    <div class="pt-20 max-w-2xl mx-auto px-4">
+      <div id="stories" class="flex gap-6 overflow-x-auto pb-6"></div>
+      <div id="posts" class="space-y-10"></div>
+    </div>
+  </div>
+
+  <!-- Upload Modal -->
+  <div id="upload-modal" class="hidden fixed inset-0 bg-black/80 flex items-center justify-center z-50">
+    <div class="bg-zinc-900 rounded-3xl w-full max-w-md mx-4">
+      <div class="px-6 py-4 border-b border-zinc-700 flex justify-between">
+        <button onclick="closeModal()" class="text-zinc-400">Cancel</button>
+        <span class="font-semibold">New Post</span>
+        <button onclick="uploadPost()" class="text-orange-400 font-medium">Share</button>
+      </div>
+      <div class="p-6">
+        <textarea id="caption" class="w-full h-32 bg-zinc-800 rounded-2xl p-4" placeholder="Write a caption..."></textarea>
+        <input type="file" id="image-input" accept="image/*" class="mt-6 w-full">
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
